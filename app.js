@@ -108,7 +108,7 @@ function counts(w){const t=text[lang];return [t.main(w.mainVolumes),w.sideVolume
 function coverAlt(w,v){return `${w.title[lang]} · ${v.title}`;}
 function card(w){
   const t=text[lang], v=w.volumes[0],saved=favorites.has(w.id);
-  const credit=(kind,items)=>`<span><span>${t[kind]}</span>${items.map(n=>`<a href="${escapeHTML(stateURL({...initial(),[kind]:n}))}" data-person="${kind}" data-name="${escapeHTML(n)}">${escapeHTML(n)}</a>`).join(' / ')}</span>`;
+  const credit=(kind,items)=>items.length?`<span><span>${t[kind]}</span>${items.map(n=>`<a href="${escapeHTML(stateURL({...initial(),[kind]:n}))}" data-person="${kind}" data-name="${escapeHTML(n)}">${escapeHTML(n)}</a>`).join(' / ')}</span>`:'';
   return `<article class="work" id="work-${w.id}" data-id="${w.id}">
     <div class="work-top"><button class="cover-button" data-cover="0" aria-label="${escapeHTML(coverAlt(w,v))}"><img class="main-cover" src="${v.cover}" alt="${escapeHTML(coverAlt(w,v))}" width="100" height="148" loading="lazy" decoding="async"></button>
       <div><h2>${escapeHTML(w.title[lang])}</h2>${lang!=='ko'?`<p class="original-title" lang="ko">${escapeHTML(w.title.ko)}</p>`:''}
